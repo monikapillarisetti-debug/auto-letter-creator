@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Letter Creator</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:20px;
+}
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+button{
+    padding:10px 20px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    background:#007BFF;
+    color:white;
+}
+button:hover{
+    background:#0056b3;
+}
+#letter{
+    margin-top:20px;
+    border:1px solid #ddd;
+    padding:20px;
+    background:#fff;
+    white-space:pre-wrap;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Auto Letter Creator</h2>
+
+<label>Your Name</label>
+<input type="text" id="name">
+
+<label>Your Address</label>
+<textarea id="address"></textarea>
+
+<label>Date</label>
+<input type="date" id="date">
+
+<label>Recipient Name</label>
+<input type="text" id="recipient">
+
+<label>Recipient Address</label>
+<textarea id="recipientAddress"></textarea>
+
+<label>Subject</label>
+<input type="text" id="subject">
+
+<label>Letter Body</label>
+<textarea id="body" rows="8"></textarea>
+
+<button onclick="generateLetter()">Generate Letter</button>
+<button onclick="copyLetter()">Copy</button>
+<button onclick="printLetter()">Print</button>
+
+<div id="letter"></div>
+
+</div>
+
+<script>
+
+function generateLetter(){
+
+let name=document.getElementById("name").value;
+let address=document.getElementById("address").value;
+let date=document.getElementById("date").value;
+let recipient=document.getElementById("recipient").value;
+let recipientAddress=document.getElementById("recipientAddress").value;
+let subject=document.getElementById("subject").value;
+let body=document.getElementById("body").value;
+
+let letter=`
+${name}
+${address}
+
+Date: ${date}
+
+To,
+${recipient}
+${recipientAddress}
+
+Subject: ${subject}
+
+Dear Sir/Madam,
+
+${body}
+
+Thank you.
+
+Yours sincerely,
+
+${name}
+`;
+
+document.getElementById("letter").textContent=letter;
+
+}
+
+function copyLetter(){
+
+let text=document.getElementById("letter").textContent;
+
+navigator.clipboard.writeText(text);
+
+alert("Letter copied!");
+
+}
+
+function printLetter(){
+
+let content=document.getElementById("letter").innerHTML;
+
+let w=window.open("");
+
+w.document.write("<pre style='font-size:16px;font-family:Arial;'>"+content+"</pre>");
+
+w.print();
+
+w.close();
+
+}
+
+</script>
+
+</body>
+  </html>
